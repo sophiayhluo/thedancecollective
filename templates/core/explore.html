@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+{% block title %}Explore Tutorials | TheDanceCollective{% endblock %}
+{% block content %}
+<section class="hero container compact">
+  <div class="eyebrow">FIND YOUR NEXT STEP</div><h1>What will you learn today?</h1>
+  <form class="search-bar" action="{% url 'explore' %}" method="get">
+    <span class="search-icon">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Enter keywords in title to search">
+    <button type="submit">Go</button>
+  </form>
+</section>
+<section class="catalog-layout container">
+  <aside class="filters">
+    <div class="filter-title"><strong>Filters</strong><a href="{% url 'explore' %}">Reset all</a></div>
+    <form method="get" id="filter-form">
+      {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+      <details open><summary>Category</summary>
+        <label><input type="radio" name="category" value="" {% if not selected_category %}checked{% endif %}> All categories</label>
+        {% for category in categories %}<label><input type="radio" name="category" value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}checked{% endif %}> {{ category.name }}</label>{% endfor %}
+      </details>
+      <details open><summary>Tutorial Level</summary>
+        <label><input type="radio" name="level" value="" {% if not selected_level %}checked{% endif %}> All levels</label>
+        {% for level in levels %}<label><input type="radio" name="level" value="{{ level }}" {% if selected_level == level %}checked{% endif %}> {{ level }}</label>{% endfor %}
+      </details>
+      <details open><summary>Language</summary>
+        <label><input type="radio" name="language" value="" {% if not selected_language %}checked{% endif %}> All languages</label>
+        {% for language_code, language_name in languages %}<label><input type="radio" name="language" value="{{ language_code }}" {% if selected_language == language_code %}checked{% endif %}> {{ language_name }}</label>{% endfor %}
+      </details>
+    </form>
+  </aside>
+  <div class="catalog">
+    <div class="catalog-toolbar"><strong>{{ videos|length }} tutorial{{ videos|length|pluralize }}</strong>
+      <form method="get" class="sort-form">
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        {% if selected_level %}<input type="hidden" name="level" value="{{ selected_level }}">{% endif %}
+        {% if selected_language %}<input type="hidden" name="language" value="{{ selected_language }}">{% endif %}
+        <label>Sort by <select name="sort" onchange="this.form.submit()"><option value="newest" {% if sort == "newest" %}selected{% endif %}>Newest to oldest</option><option value="oldest" {% if sort == "oldest" %}selected{% endif %}>Oldest to newest</option></select></label>
+      </form>
+    </div>
+    <div class="video-grid">
+      {% for video in videos %}
+        <article class="video-card"><a href="{{ video.youtube_link }}" target="_blank" rel="noopener">
+          <div class="thumbnail-wrap"><img src="{{ video.thumbnail_url }}" alt=""><span class="play">▶</span></div>
+          <div class="video-copy"><span class="category-label">{{ video.category.name }}</span><h3>{{ video.title }}</h3><p>{{ video.channel_name }}</p><p class="contributor">{{ video.skill_level }} · Submitted by {{ video.submitted_by.preferred_name }}</p></div>
+        </a></article>
+      {% empty %}<div class="empty-state"><h2>No tutorials found</h2><p>Try changing or clearing your search and filters.</p><a class="button" href="{% url 'explore' %}">View all tutorials</a></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

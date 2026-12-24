@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% block title %}Log In | TheDanceCollective{% endblock %}
+{% block content %}
+<section class="auth-layout container">
+  <div class="auth-image"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84bd?auto=format&fit=crop&w=1000&q=85" alt="Dancer practicing"><div><span>YOUR NEXT CHAPTER STARTS SMALL</span><h2>Practice every step.<br>Master a new skill.</h2></div></div>
+  <div class="auth-card">
+    <div class="auth-tabs"><span class="active">Log In</span><a href="{% url 'signup' %}?next={{ request.GET.next|urlencode }}">Sign Up</a></div>
+    <div class="eyebrow">GOOD TO SEE YOU AGAIN</div><h1>Welcome back.</h1><p>Your next routine is waiting for you.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
+      <label>Email address</label>{{ form.username }}
+      <label>Password</label><div class="password-wrap">{{ form.password }}<button type="button" class="password-toggle" aria-label="Show password">◉</button></div>
+      {% if form.errors.password %}<div class="form-error">{{ form.errors.password }}</div>{% endif %}
+      <div class="auth-links"><a href="{% url 'password_reset' %}">Forgot password?</a></div>
+      <button class="button full" type="submit">Log In</button>
+    </form>
+    <p class="auth-bottom">New around here? <a href="{% url 'signup' %}?next={{ request.GET.next|urlencode }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

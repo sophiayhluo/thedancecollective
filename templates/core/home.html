@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}TheDanceCollective | Learn Dance{% endblock %}
+{% block content %}
+<section class="hero container">
+  <div class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</div>
+  <h1>What will you learn today?</h1>
+  <p class="lead">Real-world dance skills. Friendly teachers. A first step for every kind of curious.</p>
+  <form class="search-bar" action="{% url 'explore' %}" method="get">
+    <span class="search-icon">⌕</span>
+    <input type="search" name="q" placeholder="Enter keywords in title to search" aria-label="Search tutorials">
+    <button type="submit">Go</button>
+  </form>
+</section>
+
+<section class="container section">
+  <div class="section-heading"><div><span class="eyebrow">DANCE STYLES</span><h2>Categories to Explore</h2></div></div>
+  <div class="category-grid">
+    {% for category in categories %}
+      <a class="category-card" href="{% url 'explore' %}?category={{ category.id }}">
+        {% if category.image %}
+          <img src="{% static category.image %}" alt="{{ category.name }}">
+        {% else %}
+          <div class="category-fallback">{{ category.name|first }}</div>
+        {% endif %}
+        <span>{{ category.name }}</span>
+      </a>
+    {% empty %}
+      <p>No categories have been added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-heading"><div><span class="eyebrow">NEW TO THE COLLECTIVE</span><h2>Recently Added</h2></div></div>
+  <div class="video-carousel">
+    {% for video in recent_videos %}
+      <article class="video-card">
+        <a href="{{ video.youtube_link }}" target="_blank" rel="noopener">
+          <div class="thumbnail-wrap"><img src="{{ video.thumbnail_url }}" alt=""><span class="play">▶</span></div>
+          <div class="video-copy"><span class="category-label">{{ video.category.name }}</span><h3>{{ video.title }}</h3><p>{{ video.channel_name }}</p><p class="contributor">Submitted by {{ video.submitted_by.preferred_name }}</p></div>
+        </a>
+      </article>
+    {% empty %}<p>No tutorials have been submitted yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

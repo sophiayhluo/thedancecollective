@@ -1,0 +1,546 @@
+﻿Project: TheDanceCollective — Full-Stack Website Development
+1. Project Overview
+Develop a fully functional, responsive website called TheDanceCollective, an online community platform that allows users to discover, organize, and share useful YouTube dance tutorial videos.
+The primary purpose of TheDanceCollective is to make dance education more accessible by providing an organized collection of YouTube tutorials, particularly for beginners and individuals who prefer independent, self-paced learning.
+Rather than hosting video content directly, the platform will curate existing YouTube tutorials into a centralized, searchable catalog. Registered users will also be able to contribute useful tutorials to the collection.
+The website should prioritize:
+* Accessibility and ease of navigation.
+* An inviting, beginner-friendly environment.
+* Organized video discovery and categorization.
+* Community participation through video submissions.
+* A consistent and visually appealing design.
+* Reliable functionality across desktop, tablet, and mobile devices.
+Important: Build a fully functional, database-connected website. Do not create a static mockup or frontend-only prototype.
+________________
+
+
+2. Existing Development Environment
+The following development environment has already been established:
+* Python virtual environment: /Users/sophialuo/personalproject/thedancecollective_venv
+* Django project directory: /Users/sophialuo/personalproject/thedancecollective/
+* Framework: Django
+* The Django project has already been initialized.
+Before making changes:
+1. Inspect the existing Django project structure.
+2. Review the existing applications, models, views, URL configurations, templates, and installed dependencies.
+3. Reuse existing code and infrastructure wherever appropriate.
+4. Do not unnecessarily recreate or overwrite existing project files.
+5. Activate and use the existing Python virtual environment.
+6. Identify any missing dependencies and install them within the existing environment.
+Use Django for backend functionality, database operations, authentication, and server-side rendering.
+Use HTML, CSS, JavaScript, and Django templates for the frontend unless the existing project architecture requires otherwise.
+________________
+
+
+3. User Types and Permissions
+The website must support two primary user types.
+A. Visitors (Unauthenticated Users)
+Visitors should be able to:
+* Browse all publicly available tutorial videos.
+* Search videos using keywords.
+* Browse videos by category.
+* Filter videos by learning preferences.
+* Sort videos by submission date.
+* View recently submitted videos.
+* Open selected videos directly on YouTube.
+* Navigate between all public website pages.
+* Access the website on desktop, tablet, and mobile.
+Visitors should not be able to submit videos.
+B. Contributors (Authenticated Users)
+Registered contributors should have all visitor capabilities, in addition to:
+* Creating an account using their email address.
+* Securely logging in and logging out.
+* Resetting forgotten passwords.
+* Submitting YouTube tutorial videos.
+* Having their preferred name displayed as the video contributor.
+Authentication status must persist across page navigation.
+The navigation bar must dynamically display the appropriate login or logout option depending on the user's authentication status.
+All video submissions must be associated with the authenticated user who submitted them.
+________________
+
+
+4. Website Design and User Experience
+4.1 Overall Design
+Use the existing image file:
+/Users/sophialuo/personalproject/thedancecollective/prompts/Homepage.png
+as the primary visual reference for the website.
+Analyze the reference image before implementing the frontend.
+Reproduce its overall design language, including:
+* Primary and secondary colors.
+* Background colors.
+* Typography and font hierarchy.
+* Button styles.
+* Card designs.
+* Spacing and alignment.
+* Navigation and footer appearance.
+* Overall visual atmosphere.
+The website should feel welcoming, modern, creative, and community-oriented.
+Avoid unnecessary visual clutter. Prioritize readability, intuitive navigation, and a consistent design across all pages.
+4.2 Master Template
+Create a reusable Django master template (base.html) that serves as the foundation for every page.
+The master template must include:
+Header and navigation bar
+* Website logo/name: TheDanceCollective.
+* Home navigation link.
+* Explore navigation link.
+* Submit navigation link.
+* About navigation link.
+* Login/logout button positioned on the right.
+Main content area
+* A Django template block that allows individual pages to insert their content without duplicating the header or footer.
+Footer
+* Consistent footer across all pages.
+* Website name and a short description.
+* Navigation links to the main pages.
+* Appropriate copyright information.
+Use reusable CSS classes and shared styling wherever possible.
+All pages must extend the master template using Django template inheritance.
+4.3 Responsive Design
+Implement responsive layouts for:
+* Desktop.
+* Tablet.
+* Mobile.
+Ensure that:
+* Navigation remains usable on smaller screens.
+* Video cards resize appropriately.
+* Search fields and buttons remain accessible.
+* Content does not overflow horizontally.
+* Text remains readable.
+* Forms are easy to interact with on touchscreens.
+________________
+
+
+5. Homepage
+Create a homepage that introduces the platform and provides three primary sections:
+1. Search.
+2. Categories to Explore.
+3. Recently Added.
+Use /Users/sophialuo/personalproject/thedancecollective/prompts/Homepage.png as a reference for the general page layout.
+5.1 Search Section
+Include:
+* Heading: "What will you learn today?"
+* A search input field.
+* Placeholder text: "Enter keywords in title to search".
+* A "Go" button positioned to the right of the input field.
+Functionality:
+1. Users enter keywords into the search field.
+2. When they click Go or press Enter, navigate to the Explore page.
+3. Automatically transfer the entered keywords to the Explore page.
+4. Display videos matching the search query.
+5. Preserve the search query in the search field on the Explore page.
+The search should support partial keyword matches in video titles.
+5.2 Categories Section
+Include the heading:
+"Categories to Explore"
+Display category cards dynamically using the categories stored in the database.
+Each card must include:
+* A category image.
+* Category name.
+Functionality:
+1. Retrieve categories dynamically from the database.
+2. Display each category as a clickable card.
+3. When a visitor clicks a category, navigate to the Explore page.
+4. Automatically apply the selected category as a filter.
+5. Display only videos associated with that category.
+Do not hardcode category cards into the HTML. They must be generated dynamically from the database.
+Retrieve the best category image from the internet for each category to match the category name. Save the image to /Users/sophialuo/personalproject/thedancecollective/static/images
+5.3 Recently Added Section
+Include the heading:
+"Recently Added"
+Display the 10 most recently submitted videos in a horizontally scrollable carousel.
+Each video card must display:
+* YouTube video thumbnail.
+* Video title.
+* YouTube channel/creator name.
+* Preferred name of the contributor who submitted it.
+Functionality:
+1. Retrieve the 10 most recently submitted videos from the database.
+2. Order them by submission date, newest first.
+3. Display them in a carousel.
+4. Make each video card clickable.
+5. Open the corresponding YouTube video in a new browser tab.
+If fewer than 10 videos exist, display all available videos.
+________________
+
+
+6. Explore Page
+Create an Explore page that allows visitors to search, browse, filter, and sort the complete video collection.
+Use /Users/sophialuo/personalproject/thedancecollective/prompts/Explore.png as a reference for the general page layout.
+6.1 Search Section
+Implement the same search functionality and visual design as the homepage.
+The search must:
+* Accept keyword input.
+* Support partial title matches.
+* Display the active search query.
+* Allow users to modify their search.
+* Update the displayed video catalog accordingly.
+6.2 Video Catalog
+Display videos in a responsive grid layout.
+Each video card must contain:
+* YouTube thumbnail.
+* Video title.
+* YouTube creator/channel name.
+* Contributor's preferred name.
+* Video category.
+When a user clicks a video card, open the corresponding YouTube video in a new browser tab.
+Use the YouTube thumbnail URL associated with each stored video ID.
+Ensure that cards have consistent dimensions and that long video titles do not disrupt the grid layout.
+6.3 Filtering System
+Place filtering controls beneath the search field.
+Allow users to filter videos using:
+Category
+* Display available categories dynamically from the database.
+* Allow users to select a category.
+* Include an option to view all categories.
+Tutorial Level
+* Beginner.
+* Intermediate.
+* Advanced.
+Language
+* Display available languages.
+* Allow users to select a language.
+* Include an option to view all languages.
+Filtering requirements:
+* Filters must work together.
+* For example, selecting Beginner and English should display videos matching both criteria.
+* Filters must work alongside keyword searches.
+* Users must be able to clear individual filters or reset all filters.
+* The selected filters should remain visible after the page reloads.
+Use URL query parameters to preserve search terms and active filters where appropriate.
+6.4 Sorting System
+Include a sorting control that allows users to choose:
+* Newest to oldest.
+* Oldest to newest.
+Sorting must be based on the video's submission date, not its original YouTube upload date.
+Ensure sorting works alongside all active filters and search queries.
+________________
+
+
+7. Submit Video Page
+Create a dedicated page where authenticated contributors can submit YouTube dance tutorials.
+Unauthenticated users who attempt to submit a video must be redirected to the login page.
+After successful login, redirect them back to the submission page.
+7.1 YouTube Video Retrieval
+Include:
+* A search/input field for entering a YouTube video URL or video ID.
+* A "Go" button.
+When the user clicks Go:
+1. Extract and validate the YouTube video ID.
+2. Retrieve the video's metadata using the YouTube Data API.
+3. Display the retrieved information for confirmation.
+The retrieved information must include:
+* Video thumbnail.
+* Video title.
+* YouTube channel/creator name.
+If the video cannot be found or retrieved, display a clear error message.
+Also handle:
+* Invalid YouTube URLs.
+* Unsupported URL formats.
+* Private or unavailable videos.
+* API request failures.
+* Missing metadata.
+Do not require users to manually enter information that can be retrieved from YouTube.
+Store the YouTube API key securely using environment variables. Never expose API credentials in frontend JavaScript or commit them to version control.
+7.2 Additional Submission Information
+After retrieving the YouTube metadata, display the following required fields:
+Category
+* Allow users to select a category from the existing database.
+* Categories should be dynamically populated.
+Skill Level
+* Beginner.
+* Intermediate.
+* Advanced.
+Language
+* Allow users to select the tutorial's language.
+* Use a predefined list of supported languages.
+7.3 Submission Process
+Include a prominent "Submit Video" button.
+When clicked:
+1. Validate all required fields.
+2. Verify that the YouTube video is valid.
+3. Check whether the video already exists in the database.
+4. Associate the submission with the currently authenticated user.
+5. Automatically record the submission date and time.
+6. Save all information to the database.
+7. Display a successful submission confirmation.
+8. Make the newly submitted video available in the Explore catalog and Recently Added section.
+If a duplicate video already exists, prevent duplicate submissions and display an appropriate message.
+Include a "Clear" button that resets the form.
+Use Django's CSRF protection and server-side validation for all submissions.
+________________
+
+
+8. About Page — Our Story
+Create an About page titled:
+"Our Story"
+This page should communicate the platform's purpose, mission, and founder background.
+8.1 Mission Statement
+Include the heading:
+"Making Dance Accessible to Everyone"
+Retrieve the mission statement content from:
+/Users/sophialuo/personalproject/thedancecollective/static/files/missions.txt
+Use the provided text without inventing additional personal claims.
+Format the mission statement in a visually engaging and readable layout.
+8.2 Founder Section
+Include the heading:
+"Meet the Founder"
+Retrieve the founder biography from:
+/Users/sophialuo/personalproject/thedancecollective/static/files/bio.txt
+Use the provided biography to introduce the founder.
+Create an engaging layout that visually separates the founder section from the mission statement.
+________________
+
+
+9. Authentication System
+Create an authentication system that includes:
+1. Login.
+2. Sign-up.
+3. Forgot password.
+4. Password reset.
+Use Django's built-in authentication framework wherever possible rather than creating a custom authentication system from scratch.
+Use email addresses as usernames.
+Passwords must be securely hashed using Django's password-hashing mechanisms.
+9.1 Login Section
+Use /Users/sophialuo/personalproject/thedancecollective/prompts/Login.png as a reference for the general page layout.
+Include:
+* Heading: "Welcome Back"
+* Email address input.
+* Password input.
+* "Log In" button.
+* "Forgot password?" hyperlink.
+* "Create an account" hyperlink.
+Functionality:
+1. Authenticate users using their email address and password.
+2. Display a helpful error message if the credentials are incorrect.
+3. Upon successful authentication, redirect the user to the appropriate page.
+4. Update the navigation bar to display "Logout".
+5. Maintain the user's authenticated session across pages.
+9.2 Forgot Password Section
+Include:
+* Email address input.
+* "Send Reset Link" button.
+* "Back to Login" hyperlink.
+Functionality:
+1. Allow users to enter their registered email address.
+2. Send a secure password-reset link to that email address.
+3. Display a confirmation message after the request is processed.
+For security, use a generic confirmation message that does not reveal whether an email address is registered.
+Use Django's password-reset token functionality.
+9.3 Password Reset Section
+When a user opens a valid password-reset link, display:
+Heading: "Create a New Password"
+Include:
+* New Password field.
+* Confirm New Password field.
+* Show/hide password toggles.
+* "Reset Password" button.
+Validate that:
+* Both password fields match.
+* The new password satisfies Django's configured password validation requirements.
+* The reset link is valid and has not expired.
+Upon successful password reset:
+* Display a "Password Updated" confirmation.
+* Redirect the user to the login page.
+9.4 Sign-Up Section
+Include:
+Heading: "Welcome to the Dance Family"
+Required fields:
+* Email address.
+* Preferred name.
+* Password.
+* Confirm password.
+Include show/hide toggles for both password fields.
+Functionality:
+1. Validate the email address.
+2. Ensure each email address is unique.
+3. Validate the preferred name.
+4. Ensure both password fields match.
+5. Apply Django password validation.
+6. Create a new contributor account.
+7. Display a successful registration message.
+8. Provide a link to the login page.
+At the bottom, include:
+"Already have an account? Log in"
+Clicking this link should navigate to the login section.
+________________
+
+
+10. Database Architecture
+Use the existing Django database configuration. If no database has been configured, use SQLite for development.
+Create appropriate Django models to support the website.
+At minimum, implement the following data structures.
+10.1 User
+Use Django's authentication framework with a custom user model if necessary.
+Required user information:
+* Unique email address (used as the username).
+* Preferred name.
+* Hashed password.
+* Account creation date.
+10.2 Category
+Required fields:
+* Category name.
+* Category image.
+* Category description (optional).
+Category names must be unique.
+Categories should be manageable through Django's administrative interface.
+10.3 Video
+Required fields:
+* YouTube video ID (unique).
+* YouTube video URL.
+* Video title.
+* YouTube channel/creator name.
+* YouTube thumbnail URL.
+* Category (foreign key).
+* Skill level.
+* Language.
+* Submitted by (foreign key to User).
+* Submission date and time (automatically generated).
+Ensure that all video information is stored consistently and that relationships between users, categories, and videos are properly established.
+Create and apply the required Django database migrations.
+________________
+
+
+11. Technical Implementation Requirements
+11.1 Django Architecture
+Organize the project using Django's standard structure.
+Separate functionality into appropriate components:
+* Models: database structures and relationships.
+* Views: backend page rendering and business logic.
+* URLs: page routing.
+* Forms: user input validation.
+* Templates: frontend HTML and Django template inheritance.
+* Static files: CSS, JavaScript, and images.
+Use reusable templates and components to avoid duplicating code.
+11.2 YouTube API Integration
+Use the YouTube Data API to retrieve video metadata.
+Implement API calls on the backend.
+Keep the API key in an environment variable.
+Use the stored YouTube video ID to generate thumbnail URLs and YouTube links where appropriate.
+Handle API errors gracefully.
+11.3 Security
+Implement the following:
+* Django CSRF protection.
+* Secure password hashing.
+* Server-side form validation.
+* Authentication checks for restricted pages.
+* Authorization checks for video submissions.
+* Secure handling of API keys and environment variables.
+* Protection against duplicate submissions.
+* Safe handling of user-provided URLs.
+* Appropriate session management.
+Do not expose sensitive credentials or private information in frontend code.
+11.4 Frontend Functionality
+Use JavaScript only where it improves the user experience, such as:
+* Search interactions.
+* Video carousels.
+* Dropdown filters.
+* Show/hide password toggles.
+* Form feedback.
+* Responsive navigation.
+Prefer Django server-side rendering for core functionality to keep the project maintainable.
+________________
+
+
+12. Error Handling and User Feedback
+Every important user interaction should provide clear feedback.
+Implement appropriate messages for:
+* Incorrect login credentials.
+* Invalid email addresses.
+* Duplicate email registration.
+* Password mismatch.
+* Weak passwords.
+* Invalid or unavailable YouTube videos.
+* YouTube API errors.
+* Missing required submission information.
+* Duplicate video submissions.
+* Unauthorized submission attempts.
+* Successful account creation.
+* Successful login and logout.
+* Successful video submission.
+* Successful password reset.
+Use Django messages where appropriate.
+Avoid displaying raw Python exceptions or technical error messages to users.
+________________
+
+
+13. Implementation and Testing Instructions
+Work directly within the existing Django project.
+Follow this implementation sequence:
+Phase 1 — Project inspection
+* Inspect the existing Django project.
+* Review the supplied design and content reference files.
+* Identify existing functionality and missing components.
+Phase 2 — Backend and database
+* Configure the necessary Django applications.
+* Implement database models.
+* Configure authentication.
+* Create and apply migrations.
+* Configure the YouTube API integration.
+Phase 3 — Master template and design
+* Analyze ShowHow.jpg.
+* Establish the website's color palette and typography.
+* Build the reusable master template.
+* Implement shared navigation and footer components.
+* Create responsive styling.
+Phase 4 — Website pages
+Implement:
+1. Homepage.
+2. Explore page.
+3. Submit Video page.
+4. About page.
+5. Login page.
+6. Sign-up page.
+7. Forgot password page.
+8. Password reset page.
+Phase 5 — Functional integration
+* Connect all frontend forms to their Django views.
+* Connect search and filters to database queries.
+* Implement video submission and YouTube metadata retrieval.
+* Connect authentication to navigation.
+* Ensure all page navigation and redirects work correctly.
+Phase 6 — Testing and debugging
+Test the following scenarios:
+* Visitors can browse and search videos without logging in.
+* Visitors can filter and sort the video catalog.
+* Homepage search correctly transfers search terms to Explore.
+* Category cards correctly apply category filters.
+* Recently added videos display in the correct order.
+* Registered users can log in and log out.
+* New users can register successfully.
+* Password-reset emails and links work.
+* Contributors can retrieve YouTube video metadata.
+* Contributors can submit valid videos.
+* Duplicate videos cannot be submitted.
+* Submitted videos appear in the catalog.
+* Unauthorized users cannot submit videos.
+* The website functions correctly on desktop, tablet, and mobile.
+Resolve all errors discovered during testing.
+________________
+
+
+14. Final Deliverables and Expectations
+The final result must be a fully functional Django website, not simply a visual prototype.
+Before considering the project complete:
+1. Ensure all requested pages have been implemented.
+2. Ensure all navigation links work.
+3. Ensure all forms are connected to the backend.
+4. Ensure database operations work correctly.
+5. Ensure authentication and permissions are enforced.
+6. Ensure the YouTube API integration works.
+7. Ensure the website follows the visual reference.
+8. Ensure responsive layouts work.
+9. Ensure no major errors remain.
+Provide a brief implementation summary explaining:
+* Which files were created or modified.
+* Which Django models and applications were implemented.
+* Which features are fully functional.
+* Which environment variables or API credentials need to be configured.
+* Any remaining limitations or setup steps.
+Important development instructions:
+* Do not stop after creating the homepage or master template.
+* Do not replace working existing code unnecessarily.
+* Do not use placeholder functionality for features that can be implemented.
+* Do not hardcode database-driven content.
+* Do not claim a feature works unless it has been implemented and tested.
+* If an implementation decision is unclear, inspect the existing project first and choose the most maintainable approach.
+The ultimate goal is to create a polished, welcoming, reliable, and fully functional dance tutorial-sharing community through TheDanceCollective.

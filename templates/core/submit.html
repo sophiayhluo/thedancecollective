@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block title %}Submit a Tutorial | TheDanceCollective{% endblock %}
+{% block content %}
+<section class="form-page container">
+  <div class="page-heading"><div class="eyebrow">SHARE YOUR DISCOVERY</div><h1>Submit a video</h1><p>Add a useful dance tutorial to the collective.</p></div>
+  <form method="post" class="submission-card">
+    {% csrf_token %}
+    <label for="youtube_input">YouTube video URL or ID</label>
+    <div class="retrieve-row"><input id="youtube_input" name="youtube_input" value="{% if metadata %}{{ metadata.youtube_id }}{% endif %}" placeholder="https://youtube.com/watch?v=..." required><button type="submit" name="retrieve" value="1">Go</button></div>
+    {% if metadata_error %}<p class="form-error">{{ metadata_error }}</p>{% endif %}
+  </form>
+
+  {% if metadata %}
+  <div class="metadata-card"><img src="{{ metadata.thumbnail_url }}" alt=""><div><span class="category-label">Retrieved from YouTube</span><h2>{{ metadata.title }}</h2><p>{{ metadata.channel_name }}</p></div></div>
+  {% endif %}
+
+  <form method="post" class="submission-card">
+    {% csrf_token %}<input type="hidden" name="submit" value="1">
+    <div class="form-grid">
+      <div><label for="id_category">Category</label>{{ form.category }}</div>
+      <div><label for="id_skill_level">Skill level</label>{{ form.skill_level }}</div>
+      <div><label for="id_language">Language</label>{{ form.language }}</div>
+    </div>
+    {% if form.errors %}<div class="form-error">Please complete all required fields.</div>{% endif %}
+    <div class="form-actions"><button class="button" type="submit" name="submit">Submit Video</button><button class="button secondary" type="reset">Clear</button></div>
+  </form>
+</section>
+{% endblock %}
